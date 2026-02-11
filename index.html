@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DarCrasher</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#000;
+color:#fff;
+overflow:hidden;
+}
+
+/* ================= LOGIN ================= */
+
+#loginPage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#000;
+}
+
+.login-box{
+width:340px;
+background:#111;
+padding:40px 30px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 0 40px rgba(0,0,0,0.9);
+}
+
+.login-box img.logo{
+width:95px;
+height:95px;
+border-radius:50%;
+margin-bottom:25px;
+border:2px solid #333;
+}
+
+.input-group{
+display:flex;
+align-items:center;
+background:#000;
+border:1px solid #222;
+margin-bottom:15px;
+padding:10px;
+border-radius:8px;
+}
+
+.input-group img{
+width:22px;
+margin-right:10px;
+}
+
+.input-group input{
+background:none;
+border:none;
+outline:none;
+color:#fff;
+width:100%;
+font-size:14px;
+}
+
+.login-btn{
+width:100%;
+padding:10px;
+background:#000;
+border:1px solid #333;
+color:#fff;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.login-btn:hover{
+background:#111;
+}
+
+/* ================= LOADING ================= */
+
+#loadingPage{
+display:none;
+height:100vh;
+background:#000;
+justify-content:center;
+align-items:center;
+}
+
+.loading-box{
+width:420px;
+height:260px;
+background:#111;
+border-radius:12px;
+display:flex;
+justify-content:center;
+align-items:center;
+box-shadow:0 0 40px #000;
+}
+
+.loading-box video{
+width:95%;
+height:95%;
+border-radius:10px;
+}
+
+/* ================= DASHBOARD ================= */
+
+#dashboard{
+display:none;
+height:100vh;
+padding:20px;
+background:#000;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.logo-role{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo-role img{
+width:55px;
+height:55px;
+border-radius:50%;
+border:2px solid #222;
+}
+
+.role{
+background:#111;
+padding:6px 12px;
+border-radius:6px;
+border:1px solid #222;
+}
+
+.video-container{
+background:#111;
+padding:10px;
+border-radius:12px;
+border:1px solid #222;
+}
+
+.video-container video{
+width:100%;
+border-radius:8px;
+}
+
+.menu-buttons{
+margin-top:20px;
+display:flex;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.menu-buttons button{
+flex:1;
+padding:10px;
+background:#000;
+border:1px solid #333;
+color:#fff;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.menu-buttons button:hover{
+background:#111;
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginPage">
+<div class="login-box">
+<img src="dar.jpg" class="logo">
+<div class="input-group">
+<img src="j1.jpg">
+<input type="text" id="username" placeholder="Username">
+</div>
+<div class="input-group">
+<img src="j2.jpg">
+<input type="password" id="password" placeholder="Password">
+</div>
+<button class="login-btn" onclick="login()">LOGIN</button>
+</div>
+</div>
+
+<!-- ================= LOADING ================= -->
+<div id="loadingPage">
+<div class="loading-box">
+<video id="loadingVideo" src="secreen.mp4"></video>
+</div>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<div id="dashboard">
+
+<div class="header">
+<button onclick="logout()">Logout</button>
+
+<div class="logo-role">
+<img src="dar.jpg">
+<div class="role">Owner</div>
+</div>
+
+<div>
+<button onclick="createAdmin()">Admin</button>
+<button onclick="createReseller()">Reseller</button>
+<button onclick="createUser()">User</button>
+</div>
+</div>
+
+<div class="video-container">
+<video id="dashVideo" src="secreen.mp4" autoplay controls></video>
+</div>
+
+<div class="menu-buttons">
+<button onclick="window.location.href='https://t.me/+hBAl9L0i2OU0Nzll'">
+Send Bug
+</button>
+</div>
+
+</div>
+
+<script>
+
+function login(){
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(user==="Vikk" && pass==="201312"){
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("loadingPage").style.display="flex";
+
+let vid=document.getElementById("loadingVideo");
+vid.muted=false;
+vid.volume=1;
+vid.play();
+
+vid.onended=function(){
+document.getElementById("loadingPage").style.display="none";
+document.getElementById("dashboard").style.display="block";
+
+let dashVid=document.getElementById("dashVideo");
+dashVid.muted=false;
+dashVid.volume=1;
+dashVid.play();
+}
+
+}else{
+alert("Username atau Password salah!");
+}
+}
+
+function logout(){
+location.reload();
+}
+
+function createAdmin(){
+alert("Fitur Pembuatan Admin");
+}
+
+function createReseller(){
+alert("Fitur Pembuatan Reseller");
+}
+
+function createUser(){
+alert("Fitur Pembuatan User");
+}
+
+</script>
+
+</body>
+</html>
